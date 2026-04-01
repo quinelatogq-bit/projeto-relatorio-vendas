@@ -1,4 +1,5 @@
 import csv
+import matplotlib.pyplot as plt
 
 ARQUIVO = "dados/vendas.csv"
 
@@ -73,3 +74,23 @@ def resumo_geral():
     produto_mais_vendido()
     cliente_que_mais_comprou()
     media_faturamento_por_venda()
+
+def grafico_vendas_por_produto():
+    dados = carregar_dados()
+    produtos = {}
+
+    for venda in dados:
+        nome = venda["produto"]
+        qtd = venda["quantidade"]
+        produtos[nome] = produtos.get(nome, 0) + qtd
+
+    nomes = list(produtos.keys())
+    quantidades = list(produtos.values())
+
+    plt.figure(figsize=(8, 5))
+    plt.bar(nomes, quantidades)
+    plt.title("Vendas por Produto")
+    plt.xlabel("Produto")
+    plt.ylabel("Quantidade Vendida")
+    plt.tight_layout()
+    plt.show()

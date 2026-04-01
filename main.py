@@ -3,7 +3,8 @@ from analisador import (
     produto_mais_vendido,
     cliente_que_mais_comprou,
     media_faturamento_por_venda,
-    resumo_geral
+    resumo_geral,
+    grafico_vendas_por_produto
 )
 
 def menu():
@@ -14,6 +15,7 @@ def menu():
         print("3 - Cliente que mais comprou")
         print("4 - Média de faturamento por venda")
         print("5 - Ver resumo geral")
+        print("6 - Ver gráfico de vendas por produto")
         print("0 - Sair")
 
         op = input("Escolha: ")
@@ -33,11 +35,13 @@ def menu():
         elif op == "5":
             resumo_geral()
 
+        elif op == "6":
+            grafico_vendas_por_produto()
+
         elif op == "0":
             print("Encerrando...")
             break
 
         else:
             print("Opção inválida.")
-
 menu()
